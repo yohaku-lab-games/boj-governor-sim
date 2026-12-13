@@ -8,14 +8,12 @@ export interface RoadmapVoteOption {
  * 運用リンク・投げ銭（応援）・クレジット設定
  */
 export const SITE_CONFIG = {
-  gameTitle: '日銀総裁シミュレーション 〜利上げと円安と世論〜',
+  gameTitle: '日銀総裁シミュレーション 〜利上げと円安と世論の板挟み〜',
+  siteUrl: 'https://yohaku-lab-games.github.io/boj-governor-sim/',
   hashtag: '#日銀総裁シミュレーション',
   studioName: '余白ラボ（AIと時短の実験室）',
-  fanLetterUrl: 'https://ofuse.me/',
+  fanLetterUrl: 'https://ofuse.me/1f78df17',
   fanLetterLabel: '☕ OFUSEで応援・ファンレターを送る（¥0〜）',
-  noteUrl: 'https://note.com/',
-  noteSupportLabel: '開発裏話（note）でサポート',
-  portalUrl: '#',
 };
 
 export const ROADMAP_VOTE_OPTIONS: RoadmapVoteOption[] = [

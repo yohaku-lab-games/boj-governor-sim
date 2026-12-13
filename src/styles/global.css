@@ -3353,3 +3353,197 @@ button {
   line-height: 1.35;
   color: var(--navy);
 }
+
+
+/* =========================================
+   AFFILIATE RECOMMENDATION SECTION (A8 / AMAZON / RAKUTEN)
+========================================= */
+.affiliate-section {
+  margin-top: 14px;
+  padding: 12px 14px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--navy);
+  border-radius: 8px;
+  text-align: left;
+  box-shadow: 0 2px 6px rgba(15, 35, 66, 0.05);
+}
+
+.affiliate-preview-banner {
+  margin-bottom: 10px;
+  padding: 7px 10px;
+  background: #fffbeb;
+  border: 1px dashed #d97706;
+  border-radius: 6px;
+  font-size: 11px;
+  color: #92400e;
+  line-height: 1.45;
+}
+
+.affiliate-preview-banner code {
+  background: rgba(217, 119, 6, 0.12);
+  padding: 1px 4px;
+  border-radius: 3px;
+  font-family: monospace;
+}
+
+.affiliate-header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+  padding-bottom: 7px;
+  border-bottom: 1px dashed var(--border);
+}
+
+.affiliate-pr-badge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: #475569;
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  border-radius: 3px;
+  padding: 1px 6px;
+  line-height: 1.4;
+}
+
+.affiliate-pr-disclosure {
+  font-size: 11px;
+  color: var(--text-sub);
+  line-height: 1.4;
+}
+
+.affiliate-card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.affiliate-card {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 11px 12px;
+  background: var(--bg-paper);
+  border: 1px solid #dfdace;
+  border-radius: 7px;
+}
+
+.affiliate-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 3px;
+}
+
+.affiliate-category-pill {
+  display: inline-block;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--navy);
+  background: #e6ecf5;
+  border: 1px solid #c5d3e8;
+  border-radius: 4px;
+  padding: 1px 7px;
+}
+
+.affiliate-card-title {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--navy);
+  line-height: 1.4;
+  margin-bottom: 3px;
+}
+
+.affiliate-card-desc {
+  font-size: 11.5px;
+  color: var(--text-sub);
+  line-height: 1.5;
+}
+
+.affiliate-card-action {
+  display: flex;
+  align-items: center;
+}
+
+/* 共通ボタンスタイル：通常 <a> ボタンと A8公式HTMLラッパー内 <a> タグの双方に適用 */
+.affiliate-cta-btn,
+.affiliate-a8-html-wrapper a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 38px;
+  padding: 8px 14px;
+  border-radius: 6px;
+  background: var(--navy);
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: center;
+  text-decoration: none;
+  box-shadow: 0 2px 5px rgba(15, 35, 66, 0.16);
+  transition: filter 0.15s ease, transform 0.1s ease;
+}
+
+.affiliate-cta-btn::after,
+.affiliate-a8-html-wrapper a::after {
+  content: ' ↗';
+  font-size: 11px;
+  margin-left: 4px;
+  opacity: 0.85;
+}
+
+.affiliate-cta-btn.asp-amazon {
+  background: linear-gradient(135deg, #232f3e 0%, #131921 100%);
+  border-bottom: 2px solid #d99116;
+}
+
+.affiliate-cta-btn.asp-rakuten {
+  background: linear-gradient(135deg, #bf0000 0%, #990000 100%);
+}
+
+.affiliate-cta-btn:hover,
+.affiliate-a8-html-wrapper a:hover {
+  filter: brightness(1.1);
+}
+
+.affiliate-cta-btn:active,
+.affiliate-a8-html-wrapper a:active {
+  transform: scale(0.99);
+}
+
+/* A8.net 広告コード無改変ラッパー：1x1計測用 <img> を非表示（display:none）にせずレイアウト崩れを防止 */
+.affiliate-a8-html-wrapper {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.affiliate-a8-html-wrapper img {
+  width: 1px;
+  height: 1px;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  flex-shrink: 0;
+  vertical-align: bottom;
+}
+
+.affiliate-amazon-disclosure {
+  margin-top: 9px;
+  padding-top: 7px;
+  border-top: 1px dotted var(--border);
+  font-size: 10.5px;
+  color: var(--text-sub);
+  line-height: 1.45;
+}
+
+.amazon-associate-footer {
+  font-size: 10.5px;
+  color: var(--text-sub);
+}

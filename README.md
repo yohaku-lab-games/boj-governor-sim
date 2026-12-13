@@ -23,6 +23,6 @@ npm run build
 
 ## 公開前の設定ファイル
 
-- 応援・投げ銭（OFUSE / note）・更新履歴・次回アプデ投票候補: `src/config/siteConfig.ts`
-- A8.net高単価枠（証券口座・クレカ等）＆ 余白ランキング（Amazon・楽天）連携: `src/config/adsConfig.ts`
+- 応援・投げ銭（OFUSE）・次回アプデ投票候補: `src/config/siteConfig.ts`
+- アフィリエイト一元管理（A8.net / Amazonアソシエイト / 楽天アフィリエイト）: `src/config/affiliateConfig.ts`
 - X運用・公開手順ガイド: `OPERATION_GUIDE.md` / `AD_MONETIZATION_GUIDE.md`

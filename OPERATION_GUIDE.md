@@ -30,7 +30,7 @@
   > ・毎月の決定会合で「金利・専用オペ・会見トーン」を選択
   > ・利上げで円安を止めるか、住宅ローンと実質GDPを守るか
   > 登録不要・スマホで3〜5分で遊べます▼
-  > https://<あなたのGitHubユーザー名>.github.io/boj-governor-sim/
+  > https://yohaku-lab-games.github.io/boj-governor-sim/
   > #無料ゲーム #ブラウザゲーム #個人開発 #日銀総裁シミュレーション
 
 ### ② 「ファンレター駆動」の小刻みアップデート投稿（最強の継続バズ手法）
@@ -53,14 +53,14 @@
 ---
 
 ## 3. 公開前の最終チェックリスト
-1. `src/config/siteConfig.ts` の `fanLetterUrl` と `noteUrl` をご自身の URL（OFUSE / note 等）に変更
-2. GitHub で `boj-governor-sim` リポジトリを作成して `main` ブランチへプッシュ（もしリポジトリ名を変える場合は `vite.config.ts` の `base` も合わせる）
-3. GitHub リポジトリの `Settings > Pages > Source` を **GitHub Actions** に設定（`.github/workflows/deploy.yml` が自動ビルド＆公開します）
-
+1. `src/config/siteConfig.ts` の `fanLetterUrl` をご自身の URL（OFUSE 等）に変更
+2. `src/config/affiliateConfig.ts` の `items` に A8.net / Amazonアソシエイト / 楽天アフィリエイトの案件を設定し `enabled: true` に変更
+3. GitHub で `boj-governor-sim` リポジトリを作成して `main` ブランチへプッシュ（もしリポジトリ名を変える場合は `vite.config.ts` の `base` も合わせる）
+4. GitHub リポジトリの `Settings > Pages > Source` を **GitHub Actions** に設定（`.github/workflows/deploy.yml` が自動ビルド＆公開します）
 
 ---
 
-## 4. 投げ銭（OFUSE・noteサポート）を最大化する4つの仕掛け（実装済み）
+## 4. 投げ銭（OFUSE）を最大化する4つの仕掛け（実装済み）
 
 ただ「応援する」リンクを置くだけでは投げ銭率は0.1%未満になりがちですが、個人開発シムで特に効果が高い以下の4つの心理設計を `SupportBox.tsx` に組み込みました。
 

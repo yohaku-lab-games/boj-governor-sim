@@ -161,14 +161,6 @@ export const SupportBox: React.FC<SupportBoxProps> = ({
             ? '☕ コピーした要望を添えて応援・投げ銭を送る（¥0〜）'
             : SITE_CONFIG.fanLetterLabel}
         </a>
-        <a
-          href={SITE_CONFIG.noteUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="btn-support-secondary"
-        >
-          📖 {SITE_CONFIG.noteSupportLabel}
-        </a>
       </div>
 
       <p className="support-micro-note">

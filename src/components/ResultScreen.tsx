@@ -1,4 +1,9 @@
 import React, { useEffect, useState } from 'react';
+import {
+  AFFILIATE_CONFIG,
+  getAmazonAssociateDisclosure,
+  selectActiveAffiliateItems,
+} from '../config/affiliateConfig';
 import { SITE_CONFIG } from '../config/siteConfig';
 import { SCENARIOS } from '../data/scenarios';
 import { generateShareCardDataUrl } from '../engine/shareCard';
@@ -7,7 +12,7 @@ import {
   EvaluationResult,
   GameState,
 } from '../types/game';
-import { MicroAdSlot } from './MicroAdSlot';
+import { AffiliateSection } from './AffiliateSection';
 import { SupportBox } from './SupportBox';
 
 interface ResultScreenProps {
@@ -50,18 +55,18 @@ export const ResultScreen: React.FC<ResultScreenProps> = ({
   };
 
   const bs = state.balanceSheet;
-  const shareText = `${evaluation.extraHeadline}\n【日銀総裁シミュレーション】${cfg.shortTitle}で評価「${evaluation.rank}」（${evaluation.titleName}）を獲得！\n🌏国際競争力：世界${state.initialWorldRank}位→${state.worldRank}位（${rankDiffShort}）\n📊日銀財務：ETF含み${bs.etfUnrealizedTrillion >= 0 ? '+' : ''}${bs.etfUnrealizedTrillion.toFixed(1)}兆 / 国債評価${bs.jgbUnrealizedTrillion >= 0 ? '+' : ''}${bs.jgbUnrealizedTrillion.toFixed(1)}兆\n${SITE_CONFIG.hashtag}`;
+  const shareText = `${evaluation.extraHeadline}\n『日銀総裁シム』${cfg.shortTitle}｜評価${evaluation.rank}「${evaluation.titleName}」\n🌏国際競争力：世界${state.initialWorldRank}位→${state.worldRank}位（${rankDiffShort}）\n📊日銀財務：ETF含み${bs.etfUnrealizedTrillion >= 0 ? '+' : ''}${bs.etfUnrealizedTrillion.toFixed(1)}兆 / 国債評価${bs.jgbUnrealizedTrillion >= 0 ? '+' : ''}${bs.jgbUnrealizedTrillion.toFixed(1)}兆\n${SITE_CONFIG.hashtag}`;
 
   const handleShareX = () => {
     const url = `https://twitter.com/intent/tweet?text=${encodeURIComponent(
       shareText
-    )}`;
+    )}&url=${encodeURIComponent(SITE_CONFIG.siteUrl)}`;
     window.open(url, '_blank', 'noopener,noreferrer');
   };
 
   const handleCopyThreads = async () => {
     try {
-      await navigator.clipboard.writeText(shareText);
+      await navigator.clipboard.writeText(`${shareText}\n${SITE_CONFIG.siteUrl}`);
       setCopied(true);
       setTimeout(() => setCopied(false), 2500);
     } catch {
@@ -74,7 +79,7 @@ export const ResultScreen: React.FC<ResultScreenProps> = ({
       .slice(-10)
       .map((c) => `・${c.dateLabel} [${c.tag}] ${c.text}`)
       .join('\n');
-    const fullText = `${shareText}\n\n【総裁任期ハイライト年表】\n${lines}`;
+    const fullText = `${shareText}\n${SITE_CONFIG.siteUrl}\n\n【総裁任期ハイライト年表】\n${lines}`;
     try {
       await navigator.clipboard.writeText(fullText);
       setCopiedChronicle(true);
@@ -228,15 +233,11 @@ export const ResultScreen: React.FC<ResultScreenProps> = ({
         タイトルへ戻る（別シナリオ・再挑戦）
       </button>
 
-      <MicroAdSlot variant="footnote" state={state} />
+      <AffiliateSection placement="result" state={state} />
 
       <footer className="app-footer">
         <p className="credit-line">
           制作：{SITE_CONFIG.studioName}｜{' '}
-          <a href={SITE_CONFIG.noteUrl} target="_blank" rel="noopener noreferrer">
-            開発裏話（note）
-          </a>{' '}
-          /{' '}
           <a
             href={SITE_CONFIG.fanLetterUrl}
             target="_blank"
@@ -248,6 +249,12 @@ export const ResultScreen: React.FC<ResultScreenProps> = ({
         <p className="disclaimer-line">
           ※本作品はフィクションのシミュレーションゲームです。特定の金融商品や投資行動を推奨・助言するものではありません。
         </p>
+        {AFFILIATE_CONFIG.showAmazonDisclosureInFooter &&
+          !selectActiveAffiliateItems(state).some((i) => i.asp === 'amazon') && (
+            <p className="disclaimer-line amazon-associate-footer">
+              {getAmazonAssociateDisclosure()}
+            </p>
+          )}
       </footer>
     </div>
   );

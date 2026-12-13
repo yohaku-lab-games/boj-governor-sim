@@ -1,4 +1,9 @@
 import React, { useState } from 'react';
+import {
+  AFFILIATE_CONFIG,
+  getAmazonAssociateDisclosure,
+  selectActiveAffiliateItems,
+} from '../config/affiliateConfig';
 import { SITE_CONFIG } from '../config/siteConfig';
 import {
   BACKGROUND_ORDER,
@@ -17,7 +22,7 @@ import {
   PolicyCreedId,
   ScenarioId,
 } from '../types/game';
-import { MicroAdSlot } from './MicroAdSlot';
+import { AffiliateSection } from './AffiliateSection';
 import { SupportBox } from './SupportBox';
 import { TitleEncyclopediaModal } from './TitleEncyclopediaModal';
 
@@ -314,15 +319,11 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
 
       <SupportBox placement="title" collection={collection} />
 
-      <MicroAdSlot variant="minimal-line" />
+      <AffiliateSection placement="title" />
 
       <footer className="app-footer">
         <p className="credit-line">
           制作：{SITE_CONFIG.studioName}｜{' '}
-          <a href={SITE_CONFIG.noteUrl} target="_blank" rel="noopener noreferrer">
-            開発裏話（note）
-          </a>{' '}
-          /{' '}
           <a
             href={SITE_CONFIG.fanLetterUrl}
             target="_blank"
@@ -334,6 +335,12 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
         <p className="disclaimer-line">
           ※本作品はフィクションの経済体験ゲームです。実際の日本銀行の制度（年8回の金融政策決定会合など）や歴史局面を参考にしていますが、ゲーム内の数値や出来事はすべてシミュレーション用にデフォルメされたものであり、特定の投資行動や金融商品を推奨・助言するものではありません。
         </p>
+        {AFFILIATE_CONFIG.showAmazonDisclosureInFooter &&
+          !selectActiveAffiliateItems(null).some((i) => i.asp === 'amazon') && (
+            <p className="disclaimer-line amazon-associate-footer">
+              {getAmazonAssociateDisclosure()}
+            </p>
+          )}
       </footer>
 
       {showEncyclopedia && (
